@@ -1,0 +1,300 @@
+/* ==========================================================================
+   Estilos Generales y Reseteo Básico
+   ========================================================================== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box; /* Facilita el cálculo del Box Model */
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    line-height: 1.6;
+    background-color: #f9f6f0;
+    color: #333333;
+}
+
+.section-divider {
+    border: 0;
+    height: 1px;
+    background: #e0dcd3;
+    margin: 40px auto;
+    width: 80%;
+}
+
+/* ==========================================================================
+   1. Encabezado y Navegación
+   ========================================================================== */
+.main-header {
+    background-color: #8c2d19; /* Color terracota colonial */
+    color: #ffffff;
+    text-align: center;
+    padding: 40px 20px; /* Padding interno */
+    margin-bottom: 30px; /* Margen externo para separar del contenido */
+}
+
+.main-header h1 {
+    font-size: 2.5rem;
+    margin-bottom: 10px;
+}
+
+.main-header p {
+    font-style: italic;
+    font-size: 1.1rem;
+    max-width: 600px;
+    margin: 0 auto 20px auto;
+}
+
+.main-nav a {
+    color: #fcd7a1;
+    text-decoration: none;
+    font-weight: bold;
+    margin: 0 15px;
+    transition: color 0.3s ease;
+}
+
+.main-nav a:hover {
+    color: #ffffff;
+}
+
+/* ==========================================================================
+   2 & 3. Modelo de Caja (Box Model) y Display (Organización de Tarjetas)
+   ========================================================================== */
+.cards-container {
+    text-align: center; /* Alinea los elementos inline-block al centro */
+    padding: 20px;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.food-card {
+    /* REQUISITO 3: Uso de inline-block para organización horizontal */
+    display: inline-block;
+    vertical-align: top;
+    
+    /* REQUISITO 2: Aplicación del Box Model */
+    width: 100px;
+    margin: 15px; /* Espacio externo entre tarjetas */
+    padding: 0; /* Controlamos el padding interno */
+    background-color: #ffffff;
+    border: 1px solid #e0dcd3; /* Borde */
+    border-radius: 12px; /* Esquinas redondeadas */
+    
+    /* Sombra decorativa para mejorar la apariencia visual */
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.05);
+    text-align: left;
+    overflow: hidden; /* Mantiene la estética con el border-radius */
+}
+
+/* Control de Imágenes dentro del Box Model */
+.card-image {
+    display: block;        /* Elimina espacios en blanco residuales debajo de la imagen */
+    width: 30%;           /* Fuerza a ocupar exactamente el ancho de la tarjeta (300px) */
+    height: 18px;         /* Define un alto fijo idéntico para todas las tarjetas asegurando simetría */
+    object-fit: cover;     /* Recorta la imagen de manera inteligente para evitar distorsiones */
+    border-bottom: 1px solid #e0dcd3; /* Línea divisoria estética */
+}
+
+.card-content {
+    padding: 20px; /* Padding interno del texto de la tarjeta */
+}
+
+.card-content h3 {
+    margin-bottom: 10px;
+    color: #8c2d19;
+}
+
+.card-content p {
+    font-size: 150px;
+    color: #666666;
+    margin-bottom: 20px;
+    height: 90px; /* Altura fija para homogeneizar textos cortos */
+}
+
+/* REQUISITO 3: Botón configurado expresamente como inline-block */
+.btn-decorative {
+    display: inline-block;
+    padding: 10px 20px;
+    background-color: #e6a15c;
+    color: #ffffff;
+    text-decoration: none;
+    border-radius: 6px;
+    font-weight: bold;
+    font-size: 0.9rem;
+    transition: background-color 0.3s;
+}
+
+.btn-decorative:hover {
+    background-color: #8c2d19;
+}
+
+/* REQUISITO 3: Elemento oculto intencionalmente mediante display: none */
+.promo-banner {
+    display: none;
+    background-color: #fcd7a1;
+    color: #8c2d19;
+    padding: 15px;
+    text-align: center;
+    font-weight: bold;
+    margin: 20px auto;
+    width: 30%;
+    border-left: 5px solid #8c2d19;
+}
+
+/* ==========================================================================
+   4. Propiedades de Posicionamiento (Position)
+   ========================================================================== */
+
+/* Padre relativo necesario para contener el elemento absoluto */
+.featured-card {
+    position: relative;
+    border: 2px solid #e6a15c; /* Resalta la tarjeta más vendida */
+}
+
+/* Etiqueta absoluta colocada sobre la esquina de la tarjeta */
+.badge-best-seller {
+    position: absolute;
+    top: 10px;
+    left: -5px;
+    background-color: #de3c26;
+    color: #ffffff;
+    padding: 5px 12px;
+    font-size: 0.8rem;
+    font-weight: bold;
+    text-transform: uppercase;
+    border-radius: 4px;
+    box-shadow: 2px 2px 5px rgba(0,0,0,0.2);
+}
+
+/* Botón fijo (Fixed) en la pantalla inferior derecha "Ir arriba" */
+.btn-go-up {
+    position: fixed;
+    bottom: 25px;
+    right: 25px;
+    background-color: #8c2d19;
+    color: #ffffff;
+    padding: 12px 18px;
+    text-decoration: none;
+    border-radius: 50px;
+    font-weight: bold;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+    z-index: 1000; /* Asegura que se dibuje por encima de todo */
+    transition: transform 0.2s, background-color 0.3s;
+}
+
+.btn-go-up:hover {
+    background-color: #de3c26;
+    transform: scale(1.05);
+}
+
+/* ==========================================================================
+   5. Especificidad CSS (Demostración de jerarquías)
+   ========================================================================== */
+.specificity-demo {
+    max-width: 800px;
+    margin: 0 auto;
+    padding: 20px;
+    background-color: #ffffff;
+    border-radius: 8px;
+    border: 1px solid #e0dcd3;
+}
+
+.specificity-demo h2 {
+    color: #8c2d19;
+    margin-bottom: 15px;
+}
+
+/* Regla 1: Selector por etiqueta (Especificidad muy baja: 0,0,1) */
+.specificity-demo p {
+    color: blue;
+    font-style: italic;
+    font-size: 1rem;
+}
+
+/* Regla 2: Selector por clase (Especificidad media: 0,1,0 - Gana a la etiqueta) */
+.specificity-demo .texto-destacado {
+    color: green;
+    font-weight: bold;
+    font-size: 1.1rem;
+}
+
+/* Regla 3: Selector por ID (Especificidad alta: 1,0,0 - Gana a la clase y etiqueta) 
+   El texto final se renderizará de color marrón/rojo oscuro debido a este ID */
+#mi-favorito {
+    color: #8c2d19;
+    background-color: #fdf5f2;
+    padding: 15px;
+    border-left: 4px solid #e6a15c;
+    font-style: normal; /* Sobrescribe el italic de la etiqueta */
+}
+
+/* ==========================================================================
+   6. Sección Informativa Adicional
+   ========================================================================== */
+.info-additional {
+    max-width: 800px;
+    margin: 40px auto;
+    padding: 20px;
+}
+
+.info-additional h2 {
+    color: #8c2d19;
+    margin-bottom: 10px;
+}
+
+.info-additional h3 {
+    margin: 20px 0 10px 0;
+    color: #555555;
+}
+
+.styled-list {
+    list-style-type: none; /* Quitamos viñetas por defecto */
+    margin-bottom: 25px;
+}
+
+.styled-list li {
+    padding: 8px 12px;
+    margin-bottom: 6px;
+    background-color: #ffffff;
+    border-radius: 4px;
+    border-left: 3px solid #e6a15c;
+}
+
+/* Botón estilizado con efectos hover completos */
+.btn-action {
+    background-color: #8c2d19;
+    color: #ffffff;
+    border: none;
+    padding: 12px 24px;
+    font-size: 1rem;
+    font-weight: bold;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.btn-action:hover {
+    background-color: #de3c26;
+    box-shadow: 0 4px 12px rgba(222, 60, 38, 0.3);
+}
+
+/* ==========================================================================
+   7. Pie de Página (Footer)
+   ========================================================================== */
+.student-footer {
+    background-color: #2b2b2a; /* Fondo oscuro contrastante */
+    color: #e0dcd3;
+    text-align: center;
+    padding: 30px 20px;
+    margin-top: 60px;
+    font-size: 0.9rem;
+    border-top: 4px solid #e6a15c;
+}
+
+.student-footer p {
+    margin: 5px 0;
+}
+
+.student-footer strong {
+    color: #ffffff;
+}

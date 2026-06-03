@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gastronomía de Guatemala - Práctica CSS</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+    <!-- REQUISITO 1 & 4: Encabezado principal con ID para el botón "Ir arriba" -->
+    <header id="header" class="main-header">
+        <h1>Sabores de mi Tierra</h1>
+        <p>Un recorrido visual por la riqueza y tradición de la gastronomía típica de Guatemala.</p>
+        
+        <!-- Navegación sencilla con enlaces simulados -->
+        <nav class="main-nav">
+            <a href="#menu-platillos">Platillos</a>
+            <a href="#especificidad-seccion">Especificidad</a>
+            <a href="#curiosidades">Curiosidades</a>
+        </nav>
+    </header>
+
+    <!-- Contenido Principal -->
+    <main>
+        
+        <!-- REQUISITO 3: Sección de tarjetas organizadas horizontalmente -->
+        <section id="menu-platillos" class="cards-container">
+            
+            <!-- TARJETA 1: Pepián (Con etiqueta "Más vendido" usando Position) -->
+            <article class="food-card featured-card">
+                <!-- REQUISITO 4: Etiqueta absoluta (El padre .featured-card tiene position: relative) -->
+                <span class="badge-best-seller">Más vendido</span>
+                <!-- REQUISITO 2: Control de imagen dentro del Box Model -->
+                <img src="https://encrypted-tbn1.gstatic.com/licensed-image?q=tbn:ANd9GcRW4DdeaMKkD-rWAvwea14Brbyd_2oIiYwte-f8Ieyp2fGGTtneioypmuiSfeoSem5MklmxaYkYY5omZ2g" alt="Pepián tradicional de pollo guatemalteco" class="card-image">
+                <div class="card-content">
+                    <h3>Pepián de Pollo</h3>
+                    <p>Un guiso tradicional prehispánico, declarado Patrimonio Cultural de la Nación. Su secreto está en el recado hecho de semillas tostadas y chiles.</p>
+                    <a href="#" class="btn-decorative">Ver Receta</a>
+                </div>
+            </article>
+
+            <!-- TARJETA 2: Kak'ik -->
+            <article class="food-card">
+                <!-- REQUISITO 2: Control de imagen dentro del Box Model -->
+                <img src="https://encrypted-tbn0.gstatic.com/licensed-image?q=tbn:ANd9GcRyR3BCWSrnfYRLPcDujexY4mlWUhom5YIWu8HOruZ3jpXR0wZ39XWUx91ITVMuLPZKP-4yvJT28U09IMA" alt="Sopa ancestral Kak'ik guatemalteca" class="card-image">
+                <div class="card-content">
+                    <h3>Kak'ik</h3>
+                    <p>Una deliciosa sopa de origen q'eqchi' elaborada con chunto (pavo), sazonada con hierbas y chiles que le dan su característico color rojo vivo.</p>
+                    <a href="#" class="btn-decorative">Ver Receta</a>
+                </div>
+            </article>
+
+            <!-- TARJETA 3: Rellenitos -->
+            <article class="food-card">
+                <!-- REQUISITO 2: Control de imagen dentro del Box Model -->
+                <img src="https://encrypted-tbn1.gstatic.com/licensed-image?q=tbn:ANd9GcRJkZYpy-M8Toq0J2z0lSHMxws1h76OoWfY9pL1NLoRdLjbfQMA3TPR1HLCI11dyAxo8jMRSQaX5YbBFkM" alt="Rellenitos de plátano dulces tradicionales" class="card-image">
+                <div class="card-content">
+                    <h3>Rellenitos de Plátano</h3>
+                    <p>El balance perfecto entre lo dulce y lo salado: masa de plátano maduro rellena de frijoles volteados dulzones, fritos y espolvoreados con azúcar.</p>
+                    <a href="#" class="btn-decorative">Ver Receta</a>
+                </div>
+            </article>
+
+        </section>
+
+        <!-- REQUISITO 3: Elemento oculto temporalmente usando display: none -->
+        <div class="promo-banner">
+            <p>¡Oferta especial: 2x1 en Atol de Elote los fines de semana! (Este mensaje está oculto en CSS)</p>
+        </div>
+
+        <hr class="section-divider">
+
+        <!-- REQUISITO 5: Sección dedicada a demostrar Especificidad CSS -->
+        <section id="especificidad-seccion" class="specificity-demo">
+            <h2>Demostración de Especificidad CSS</h2>
+            <p>En esta sección el texto cambiará de estilo en el archivo CSS aplicando la regla de herencia y peso de selectores (Etiqueta vs Clase vs ID).</p>
+            
+            <!-- Texto de prueba para evaluar la especificidad -->
+            <p id="mi-favorito" class="texto-destacado">Mi comida típica favorita de Guatemala son los Chuchitos con salsa y queso analizados bajo especificidad.</p>
+        </section>
+
+        <hr class="section-divider">
+
+        <!-- REQUISITO 6: Sección informativa adicional (Curiosidades y Recomendaciones) -->
+        <section id="curiosidades" class="info-additional">
+            <h2>Curiosidades Gastronómicas</h2>
+            <p>La cocina guatemalteca es una fusión mágica entre las costumbres culinarias de la civilización maya y la influencia española de la época colonial.</p>
+            
+            <h3>Bebidas Tradicionales que debes probar:</h3>
+            <ul class="styled-list">
+                <li><strong>Atol de Elote:</strong> Dulce, espeso y servido bien caliente con granos de elote.</li>
+                <li><strong>Fresco de Cacao:</strong> Una bebida refrescante y ancestral a base de semillas de cacao tostadas.</li>
+                <li><strong>Arroz con Leche:</strong> Reconfortante y aromatizado con una generosa raja de canela.</li>
+            </ul>
+            
+            <button class="btn-action">Explorar más delicias</button>
+        </section>
+
+    </main>
+
+    <!-- REQUISITO 4: Botón fijo en pantalla "Ir arriba" (HTML nativo sin JS) -->
+    <a href="#header" class="btn-go-up">↑ Arriba</a>
+
+    <!-- REQUISITO 7: Pie de página personalizado con datos del estudiante -->
+    <footer class="student-footer">
+        <p>Desarrollado por: <strong>Marcos Borrayes</strong></p>
+        <p>Carné: <strong>26002891</strong> | Correo: <strong>marcos.borrayes@galileo.edu</strong></p>
+        <p>Fecha de elaboración: 21 de mayo de 2026</p>
+    </footer>
+
+</body>
+
+</html>
